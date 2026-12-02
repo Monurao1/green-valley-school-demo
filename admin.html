@@ -1,0 +1,8 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Green Valley School (Demo)</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head>
+<body><div class="wrap"><div class="grid2"><div class="card"><h2>School Admin · New Notice</h2><p class="sub"><span class="pill p-b">To: All Parents (1,200)</span></p><label>Message</label><textarea id="m" rows="4">Tomorrow Holiday: Winter Break</textarea><br><br><button class="btn g" id="go" style="width:100%">Send to All Parents ➤</button><div id="dv" class="ok" style="display:none;margin-top:14px;font-size:20px"></div></div>
+<div class="card"><b>Recipients</b><div class="dots" id="d"></div><p class="note" style="margin-top:12px">Har dot = 50 parents. Notice bhejte hi sabhi ko ek saath chala jaata hai.</p></div></div></div>
+<script>chrome("admin.html");gate("admin","admin","demo123",()=>{
+$("#d").innerHTML=Array.from({length:24},()=>"<i></i>").join("");
+$("#go").onclick=()=>{const msg=$("#m").value.trim();if(!msg)return;$("#go").disabled=true;const dv=$("#dv");dv.style.display="block";const t0=performance.now();
+(function tick(){const k=Math.min(1,(performance.now()-t0)/1800),n=Math.round(k*1200);dv.textContent="… Delivering "+n.toLocaleString("en-IN")+" / 1,200";$$("#d i").forEach((e,i)=>e.classList.toggle("on",i<Math.round(k*24)));if(k<1)requestAnimationFrame(tick);else{dv.textContent="✓ Delivered to 1,200 / 1,200 Parents";$("#go").disabled=false}})();
+const names=["Green Valley School","Class 6-A Parents","Green Valley Updates"];names.forEach((n,i)=>setTimeout(()=>pushMsg({title:n,text:"📢 <b>Notice:</b> "+msg}),600+i*300))}});</script></body></html>
